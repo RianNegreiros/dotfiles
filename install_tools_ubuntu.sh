@@ -78,6 +78,23 @@ else
     echo "nvm is already installed, skipping..."
 fi
 
+# Restore the shell config saved in this repo, backing up any existing files
+echo "Copying shell config from the dotfiles repo..."
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+STAMP="$(date +%Y%m%d-%H%M%S)"
+for file in .zshrc .p10k.zsh; do
+    src="$DOTFILES_DIR/shell/$file"
+    if [ ! -f "$src" ]; then
+        echo "$src not found, keeping your current $file"
+        continue
+    fi
+    if [ -f "$HOME/$file" ] && ! cmp -s "$src" "$HOME/$file"; then
+        cp "$HOME/$file" "$HOME/$file.backup-$STAMP"
+        echo "Backed up $file to ~/$file.backup-$STAMP"
+    fi
+    cp "$src" "$HOME/$file"
+done
+
 # Make zsh the default shell
 echo "Setting ZSH as the default shell..."
 ZSH_PATH=$(which zsh)
@@ -87,7 +104,7 @@ if [ -n "$ZSH_PATH" ]; then
         echo "Adding $ZSH_PATH to /etc/shells..."
         echo "$ZSH_PATH" | sudo tee -a /etc/shells
     fi
-    
+
     # Change shell
     if [ "$SHELL" != "$ZSH_PATH" ]; then
         echo "Changing default shell to ZSH..."
@@ -102,4 +119,4 @@ fi
 
 echo "Installation complete!"
 echo "Please restart your terminal or run 'zsh' to apply changes."
-echo "When you first start ZSH with Powerlevel10k, a configuration wizard will appear."
+echo "To change the prompt later, run: p10k configure"
