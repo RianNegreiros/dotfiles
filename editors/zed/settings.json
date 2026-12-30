@@ -1,0 +1,44 @@
+{
+    "project_panel": {
+        "dock": "left"
+    },
+    "icon_theme": "Symbols Icon Theme",
+    "edit_predictions": {
+        "ollama": {
+            "model": "qwen2.5-coder:7b"
+        },
+        "provider": "ollama"
+    },
+    "theme": {
+        "mode": "system",
+        "light": "Dracula",
+        "dark": "Dracula"
+    },
+    "buffer_font_size": 15,
+    "ui_font_size": 15,
+
+    "tab_bar": { "show": false },
+    "toolbar": {
+        "breadcrumbs": false,
+        "quick_actions": false,
+        "selections_menu": false,
+        "agent_review": false,
+        "code_actions": false
+    },
+    "title_bar": {
+        "show_sign_in": false,
+        "show_user_menu": false
+    },
+    "scrollbar": { "show": "never" },
+    "gutter": { "folds": false },
+
+    "collaboration_panel": { "button": false },
+    "outline_panel": { "button": false },
+    "git_panel": { "button": false },
+    "agent": { "button": false },
+    "debugger": { "button": false },
+
+    "autosave": "on_focus_change",
+    "format_on_save": "on",
+    "telemetry": { "diagnostics": false, "metrics": false }
+}
